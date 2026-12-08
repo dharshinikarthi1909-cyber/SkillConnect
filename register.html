@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | SkillConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>SkillConnect</h1>
+        <p>Learn • Exchange • Grow</p>
+    </header>
+
+    <section class="registration">
+        <h2>Create Your Student Account</h2>
+        <p>Join SkillConnect and start learning together!</p>
+
+        <form id="registrationForm">
+
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email" required>
+
+            <label>College Name</label>
+            <input type="text" placeholder="Enter your college name" required>
+
+            <label>Department</label>
+            <input type="text" placeholder="Enter your department" required>
+
+            <label>Password</label>
+            <input type="password" placeholder="Create a password" required>
+
+            <label>Skills You Can Teach</label>
+            <input type="text" placeholder="Example: Python, Drawing">
+
+            <label>Skills You Want to Learn</label>
+            <input type="text" placeholder="Example: Web Development">
+
+            <button type="submit">Create Account</button>
+
+        </form>
+<script>
+    const registrationForm = document.getElementById("registrationForm");
+
+    registrationForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+        alert("Registration successful! Welcome to SkillConnect.");
+        window.location.href = "dashboard.html";
+    });
+</script>
+        <p>Already have an account?
+            <a href="index.html">Go to Home</a>
+        </p>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | SkillConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>SkillConnect</h1>
+        <p>Learn • Exchange • Grow</p>
+    </header>
+
+    <main class="dashboard">
+
+        <h2>Welcome to Your Dashboard!</h2>
+        <p>Manage your skills and connect with other students.</p>
+        <section class="profile-completion">
+    <h2>👤 Profile Completion</h2>
+    <p>Your profile is 75% complete!</p>
+
+    <div class="progress-container">
+        <div class="progress-bar" style="width: 75%;">
+            75%
+        </div>
+    </div>
+
+    <button onclick="window.location.href='profile.html'">
+        Complete My Profile
+    </button>
+</section>
+<h2>Explore Student Skills</h2>
+
+<p>Discover skills that other students can teach you.</p>
+        <div class="dashboard-container">
+<div class="dashboard-card">
+    <h3>📩 My Requests</h3>
+    <p>Track your learning requests and their status.</p>
+    <button onclick="window.location.href='requests.html'">
+        View Requests
+    </button>
+</div>
+            <div class="dashboard-card">
+                <h3>👤 My Profile</h3>
+                <p>View and update your student profile.</p>
+<button onclick="window.location.href='profile.html'">
+    View Profile
+</button>            </div>
+<div class="dashboard-card">
+    <h3>🔔 Notifications</h3>
+    <p>Check your learning updates and reminders.</p>
+    <button onclick="window.location.href='notifications.html'">
+        View Notifications
+    </button>
+</div>
+<div class="dashboard-card">
+    <h3>💬 Messages</h3>
+    <p>Communicate with your learning partners.</p>
+    <button onclick="window.location.href='messages.html'">
+        Open Messages
+    </button>
+</div>
+            <section class="passport-section">
+    <h2>🎓 My Skill Passport</h2>
+    <p>Your learning achievements at a glance.</p>
+
+    <div class="passport-container">
+
+        <div class="passport-card">
+            <h3>📚 5</h3>
+            <p>Skills Learned</p>
+        </div>
+
+        <div class="passport-card">
+            <h3>🤝 3</h3>
+            <p>Sessions Completed</p>
+        </div>
+
+        <div class="passport-card">
+            <h3>🏅 2</h3>
+            <p>Badges Earned</p>
+        </div>
+
+    </div>
+</section>
+            <section class="timebank">
+    <h2>⏳ SkillConnect TimeBank</h2>
+    <p>Your learning credits</p>
+
+    <div class="credit-card">
+        <h3>120 Credits</h3>
+        <p>Use your time to exchange knowledge!</p>
+        <p>Teach 30 minutes = Earn 30 credits</p>
+        <p>Learn 30 minutes = Spend 30 credits</p>
+    </div>
+</section>
+<section class="challenge-section">
+    <h2>🏆 Skill Challenge Arena</h2>
+    <p>Test your knowledge and improve your skills!</p>
+
+    <div class="challenge-container">
+
+        <div class="challenge-card">
+            <h3>🐍 Python Challenge</h3>
+            <p>Create a simple calculator using Python.</p>
+            <span>Difficulty: Beginner</span>
+<button onclick="sendRequest('Python Programming')">
+    Request to Learn
+</button>        </div>
+
+        <div class="challenge-card">
+            <h3>🌐 Web Design Challenge</h3>
+            <p>Create a personal portfolio webpage.</p>
+            <span>Difficulty: Intermediate</span>
+<button onclick="sendRequest('Web Development')">
+    Request to Learn
+</button>        </div>
+
+    </div>
+</section>
+<section class="skills-section">
+<select id="skillFilter">
+    <option value="all">All Skills</option>
+    <option value="python">Programming</option>
+    <option value="design">Design</option>
+    <option value="web">Web Development</option>
+</select>    <h2>Available Skills</h2>
+
+    <div class="skill-container">
+
+        <div class="skill-card">
+            <h3>🐍 Python Programming</h3>
+            <p>Learn Python basics and programming.</p>
+            <p><strong>Teacher:</strong> Student A</p>
+<button type="button" onclick="sendRequest('Python Programming')">                
+    Request to Learn
+            </button>
+        </div>
+
+        <div class="skill-card">
+            <h3>🎨 Graphic Designing</h3>
+            <p>Learn creative designs and posters.</p>
+            <p><strong>Teacher:</strong> Student B</p>
+<button type="button" onclick="sendRequest('Graphic Designing')">
+    Request to Learn
+</button> </div>
+
+        <div class="skill-card">
+            <h3>🌐 Web Development</h3>
+            <p>Learn HTML, CSS and JavaScript.</p>
+            <p><strong>Teacher:</strong> Student C</p>
+<button type="button" onclick="sendRequest('Web Development')">
+    Request to Learn
+</button></div>
+
+    </div>
+</section>
+            <div class="dashboard-card">
+                <h3>📚 My Skills</h3>
+                <p>Manage the skills you can teach and learn.</p>
+                <button onclick="alert('My Skills page coming soon!')">
+                    Manage Skills
+                </button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>🤝 Find Matches</h3>
+                <p>Discover students who share your interests.</p>
+<button onclick="window.location.href='matches.html'">
+    Find Matches
+</button>            </div>
+
+            <div class="dashboard-card">
+                <h3>📅 My Sessions</h3>
+                <p>Manage your learning sessions.</p>
+<button onclick="window.location.href='sessions.html'">
+    View Sessions
+</button>            </div>
+
+        </div>
+<section class="leaderboard-section">
+    <h2>🏆 Student Leaderboard</h2>
+    <p>Top students sharing their knowledge!</p>
+
+    <div class="leaderboard-container">
+
+        <div class="leaderboard-item">
+            <span>🥇 1. Ananya</span>
+            <strong>250 Credits</strong>
+        </div>
+
+        <div class="leaderboard-item">
+            <span>🥈 2. Rahul</span>
+            <strong>200 Credits</strong>
+        </div>
+
+        <div class="leaderboard-item">
+            <span>🥉 3. Priya</span>
+            <strong>150 Credits</strong>
+        </div>
+
+    </div>
+</section>
+<button onclick="window.location.href='index.html'">
+    Logout
+</button>
+    </main>
+<script>
+    const searchInput = document.getElementById("skillSearch");
+    const skillFilter = document.getElementById("skillFilter");
+    const skillCards = document.querySelectorAll(".skill-card");
+
+    function filterSkills() {
+        const searchText = searchInput.value.toLowerCase();
+        const category = skillFilter.value;
+
+        skillCards.forEach(function(card) {
+            const skillName = card.textContent.toLowerCase();
+
+            const matchesSearch = skillName.includes(searchText);
+
+            let matchesCategory = true;
+
+            if (category === "python") {
+                matchesCategory = skillName.includes("python");
+            } else if (category === "design") {
+                matchesCategory = skillName.includes("design");
+            } else if (category === "web") {
+                matchesCategory = skillName.includes("web");
+            }
+
+            card.style.display =
+                matchesSearch && matchesCategory ? "block" : "none";
+        });
+    }
+
+    searchInput.addEventListener("input", filterSkills);
+    skillFilter.addEventListener("change", filterSkills);
+function sendRequest(skillName) {
+    let requests = JSON.parse(
+        localStorage.getItem("skillRequests") || "[]"
+    );
+
+    requests.push({
+        skill: skillName,
+        status: "Pending"
+    });
+
+    localStorage.setItem(
+        "skillRequests",
+        JSON.stringify(requests)
+    );
+
+    alert("Your request for " + skillName + " has been sent!");
+}
+</script></body>
+</html>

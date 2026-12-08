@@ -1,0 +1,925 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6ff;
+    color: #222;
+}
+
+header {
+    background-color: #252b5c;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h2 {
+    font-size: 40px;
+    color: #252b5c;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+button {
+    background-color: #6256d9;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #4238a8;
+}
+nav {
+    margin-top: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #a9a2ff;
+}
+.features {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: white;
+}
+
+.features h2 {
+    color: #252b5c;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+.feature-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    background-color: #f4f6ff;
+    width: 280px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+}
+
+.feature-card h3 {
+    color: #6256d9;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    line-height: 1.6;
+}
+.how-it-works {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #f4f6ff;
+}
+
+.how-it-works h2 {
+    font-size: 30px;
+    color: #252b5c;
+    margin-bottom: 35px;
+}
+
+.steps-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.step {
+    background: white;
+    width: 280px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.step h3 {
+    color: #6256d9;
+    margin-bottom: 15px;
+}
+
+.step p {
+    line-height: 1.6;
+}
+.account-section {
+    text-align: center;
+    padding: 70px 20px;
+    background-color: #252b5c;
+    color: white;
+}
+
+.account-section h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.account-section p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.account-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.account-buttons button {
+    padding: 14px 30px;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+/* Registration Page */
+
+.registration {
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.registration h2 {
+    color: #252b5c;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.registration p {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.registration form {
+    display: flex;
+    flex-direction: column;
+}
+
+.registration label {
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #252b5c;
+}
+
+.registration input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.registration input:focus {
+    outline: 2px solid #6256d9;
+    border-color: #6256d9;
+}
+
+.registration button {
+    margin-top: 25px;
+}
+
+.registration a {
+    color: #6256d9;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Login Page */
+
+.login-section {
+    max-width: 450px;
+    margin: 60px auto;
+    padding: 40px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.login-section h2 {
+    color: #252b5c;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.login-section > p {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.login-section form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-section form > label {
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #252b5c;
+}
+
+.login-section input[type="email"],
+.login-section input[type="password"] {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.remember {
+    margin-top: 15px;
+}
+
+.remember label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.login-section button {
+    margin-top: 25px;
+}
+
+.login-link {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.login-link a {
+    color: #6256d9;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Student Dashboard */
+
+.dashboard {
+    padding: 60px 30px;
+    text-align: center;
+    background-color: #f4f6ff;
+    min-height: 100vh;
+}
+
+.dashboard h2 {
+    color: #252b5c;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.dashboard > p {
+    margin-bottom: 40px;
+    font-size: 17px;
+}
+
+.dashboard-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.dashboard-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-7px);
+}
+
+.dashboard-card h3 {
+    color: #6256d9;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.dashboard-card p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.dashboard > button {
+    margin-top: 35px;
+}
+
+@media (max-width: 650px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+}
+/* Available Skills Section */
+
+.skills-section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.skills-section h2 {
+    color: #252b5c;
+    margin-bottom: 25px;
+}
+
+.skill-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.skill-card {
+    background: white;
+    width: 280px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+}
+
+.skill-card h3 {
+    color: #6256d9;
+    margin-bottom: 15px;
+}
+
+.skill-card p {
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.skill-card button {
+    margin-top: 10px;
+}
+/* TimeBank Feature */
+
+.timebank {
+    padding: 45px 20px;
+    text-align: center;
+    background-color: #eef0ff;
+}
+
+.timebank h2 {
+    color: #252b5c;
+    margin-bottom: 12px;
+}
+
+.timebank > p {
+    margin-bottom: 20px;
+}
+
+.credit-card {
+    max-width: 450px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.credit-card h3 {
+    font-size: 32px;
+    color: #6256d9;
+    margin-bottom: 15px;
+}
+
+.credit-card p {
+    margin-top: 12px;
+}
+/* Skill Challenge Arena */
+
+.challenge-section {
+    padding: 50px 20px;
+    text-align: center;
+    background-color: #f4f6ff;
+}
+
+.challenge-section h2 {
+    color: #252b5c;
+    margin-bottom: 12px;
+}
+
+.challenge-section > p {
+    margin-bottom: 30px;
+}
+
+.challenge-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.challenge-card {
+    width: 300px;
+    padding: 30px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.challenge-card h3 {
+    color: #6256d9;
+    margin-bottom: 15px;
+}
+
+.challenge-card p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.challenge-card span {
+    display: block;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+.challenge-card button {
+    margin-top: 5px;
+}
+/* Skill Passport */
+
+.passport-section {
+    padding: 50px 20px;
+    text-align: center;
+    background-color: white;
+}
+
+.passport-section h2 {
+    color: #252b5c;
+    margin-bottom: 12px;
+}
+
+.passport-section > p {
+    margin-bottom: 30px;
+}
+
+.passport-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.passport-card {
+    width: 220px;
+    padding: 25px;
+    background-color: #f4f6ff;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.passport-card h3 {
+    font-size: 30px;
+    color: #6256d9;
+    margin-bottom: 12px;
+}
+
+.passport-card p {
+    font-weight: bold;
+}
+/* Student Leaderboard */
+
+.leaderboard-section {
+    padding: 50px 20px;
+    text-align: center;
+    background-color: #eef0ff;
+}
+
+.leaderboard-section h2 {
+    color: #252b5c;
+    margin-bottom: 12px;
+}
+
+.leaderboard-section > p {
+    margin-bottom: 30px;
+}
+
+.leaderboard-container {
+    max-width: 550px;
+    margin: auto;
+}
+
+.leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.leaderboard-item strong {
+    color: #6256d9;
+}
+/* Student Profile Page */
+
+.profile-section {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #f4f6ff;
+    min-height: 100vh;
+}
+
+.profile-section h2 {
+    color: #252b5c;
+    margin-bottom: 30px;
+}
+
+.profile-card {
+    max-width: 550px;
+    margin: auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.profile-card h3 {
+    color: #6256d9;
+    margin-top: 20px;
+    margin-bottom: 12px;
+}
+
+.profile-card p {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.profile-card hr {
+    margin: 20px 0;
+    border: 1px solid #eee;
+}
+
+.profile-card button {
+    margin-top: 25px;
+}
+/* Find Matches Page */
+
+.matches-section {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #f4f6ff;
+    min-height: 100vh;
+}
+
+.matches-section h2 {
+    color: #252b5c;
+    margin-bottom: 12px;
+}
+
+.matches-section > p {
+    margin-bottom: 35px;
+}
+
+.match-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.match-card {
+    width: 290px;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.match-card:hover {
+    transform: translateY(-7px);
+}
+
+.match-card h3 {
+    color: #6256d9;
+    margin-bottom: 20px;
+}
+
+.match-card p {
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.match-card button {
+    margin-top: 10px;
+}
+
+.matches-section > button {
+    margin-top: 35px;
+}
+/* My Sessions Page */
+
+.sessions-section {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #f4f6ff;
+    min-height: 100vh;
+}
+
+.sessions-section h2 {
+    color: #252b5c;
+    margin-bottom: 12px;
+}
+
+.sessions-section > p {
+    margin-bottom: 35px;
+}
+
+.session-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.session-card {
+    width: 290px;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.session-card h3 {
+    color: #6256d9;
+    margin-bottom: 20px;
+}
+
+.session-card p {
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.session-status,
+.session-completed {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.session-status {
+    background: #fff1cc;
+    color: #8a5b00;
+}
+
+.session-completed {
+    background: #d9f5e5;
+    color: #176b3a;
+}
+
+.sessions-section > button {
+    margin-top: 35px;
+}
+/* Messages Page */
+
+.messages-section {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #f4f6ff;
+    min-height: 100vh;
+}
+
+.messages-section h2 {
+    color: #252b5c;
+    margin-bottom: 12px;
+}
+
+.messages-section > p {
+    margin-bottom: 35px;
+}
+
+.message-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.message-card {
+    width: 290px;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.message-card h3 {
+    color: #6256d9;
+    margin-bottom: 18px;
+}
+
+.message-card p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.message-card span {
+    color: #176b3a;
+    font-weight: bold;
+}
+
+.messages-section > button {
+    margin-top: 35px;
+}
+/* Notifications Page */
+
+.notifications-section {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #f4f6ff;
+    min-height: 100vh;
+}
+
+.notifications-section h2 {
+    color: #252b5c;
+    margin-bottom: 12px;
+}
+
+.notifications-section > p {
+    margin-bottom: 35px;
+}
+
+.notification-container {
+    max-width: 650px;
+    margin: auto;
+}
+
+.notification-card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-align: left;
+    border-left: 5px solid #6256d9;
+}
+
+.notification-card h3 {
+    color: #6256d9;
+    margin-bottom: 10px;
+}
+
+.notification-card p {
+    line-height: 1.6;
+}
+
+.notifications-section > button {
+    margin-top: 25px;
+}
+/* Skill Search */
+
+#skillSearch {
+    width: 80%;
+    max-width: 500px;
+    padding: 15px;
+    margin: 20px auto 30px;
+    display: block;
+    border: 2px solid #6256d9;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+}
+
+#skillSearch:focus {
+    box-shadow: 0 0 8px rgba(98, 86, 217, 0.3);
+}
+/* Skill Category Filter */
+
+#skillFilter {
+    width: 80%;
+    max-width: 500px;
+    padding: 14px;
+    margin: 0 auto 30px;
+    display: block;
+    border: 2px solid #6256d9;
+    border-radius: 10px;
+    font-size: 16px;
+    background-color: white;
+    cursor: pointer;
+}
+/* My Requests Page */
+
+.requests-section {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #f4f6ff;
+    min-height: 100vh;
+}
+
+.requests-section h2 {
+    color: #252b5c;
+    margin-bottom: 12px;
+}
+
+.requests-section > p {
+    margin-bottom: 30px;
+}
+
+.request-card {
+    max-width: 550px;
+    margin: 15px auto;
+    padding: 22px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-align: left;
+}
+
+.request-card h3 {
+    color: #6256d9;
+    margin-bottom: 10px;
+}
+
+.request-card p {
+    color: #176b3a;
+    font-weight: bold;
+}
+
+.requests-section > button {
+    margin-top: 30px;
+}
+/* Profile Completion */
+
+.profile-completion {
+    background: white;
+    padding: 25px;
+    margin: 25px auto;
+    max-width: 700px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.progress-container {
+    background: #e0e0e0;
+    border-radius: 20px;
+    height: 25px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: #6256d9;
+    color: white;
+    height: 25px;
+    text-align: center;
+    line-height: 25px;
+    border-radius: 20px;
+}

@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SkillConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>SkillConnect</h1>
+        <p>Learn • Exchange • Grow</p>
+    </header>
+
+    <section class="login-section">
+
+        <h2>Welcome Back!</h2>
+        <p>Login to continue your learning journey.</p>
+
+        <form id="loginForm">
+
+            <label>Email Address</label>
+            <input type="email"
+                   placeholder="Enter your email"
+                   required>
+
+            <label>Password</label>
+            <input type="password"
+                   placeholder="Enter your password"
+                   required>
+
+            <div class="remember">
+                <label>
+                    <input type="checkbox">
+                    Remember Me
+                </label>
+            </div>
+
+            <button type="submit">Login</button>
+
+        </form>
+<script>
+    const loginForm = document.getElementById("loginForm");
+
+    loginForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+        window.location.href = "dashboard.html";
+    });
+</script>
+        <p class="login-link">
+            Don't have an account?
+            <a href="register.html">Register Now</a>
+        </p>
+
+        <p class="login-link">
+            <a href="index.html">Back to Home</a>
+        </p>
+
+    </section>
+
+</body>
+</html>

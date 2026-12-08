@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | SkillConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>SkillConnect</h1>
+        <p>Learn • Exchange • Grow</p>
+    </header>
+
+    <section class="profile-section">
+        <h2>👤 My Student Profile</h2>
+
+        <div class="profile-card">
+            <h3>Student Information</h3>
+<p><strong>Name:</strong> <span id="profileName">Sample Student</span></p>
+<p><strong>Email:</strong> <span id="profileEmail">student@example.com</span></p>
+<p><strong>College:</strong> <span id="profileCollege">St. Joseph's College</span></p>
+<p><strong>Department:</strong> <span id="profileDepartment">Computer Science</span></p><button onclick="editProfile()">Edit Profile</button>
+<div id="editProfileForm" style="display: none;">
+    <h3>Edit Your Details</h3>
+
+    <input type="text" id="editName" placeholder="Enter your name">
+    <input type="email" id="editEmail" placeholder="Enter your email">
+    <input type="text" id="editCollege" placeholder="Enter your college">
+    <input type="text" id="editDepartment" placeholder="Enter your department">
+
+    <button onclick="saveProfile()">Save Profile</button>
+</div>
+            <hr>
+
+            <h3>Skills I Can Teach</h3>
+            <p>Python, HTML, Graphic Design</p>
+
+            <h3>Skills I Want to Learn</h3>
+            <p>JavaScript, UI/UX Design</p>
+
+            <button onclick="window.location.href='dashboard.html'">
+                Back to Dashboard
+            </button>
+        </div>
+    </section>
+<script>
+function editProfile() {
+    document.getElementById("editProfileForm").style.display = "block";
+
+document.getElementById("editName").value =
+    localStorage.getItem("studentName") || "Sample Student";
+
+document.getElementById("editEmail").value =
+    localStorage.getItem("studentEmail") || "student@example.com";
+
+document.getElementById("editCollege").value =
+    localStorage.getItem("studentCollege") || "St. Joseph's College";
+
+document.getElementById("editDepartment").value =
+    localStorage.getItem("studentDepartment") || "Computer Science";}
+function saveProfile() {
+    const name = document.getElementById("editName").value;
+    const email = document.getElementById("editEmail").value;
+    const college = document.getElementById("editCollege").value;
+    const department = document.getElementById("editDepartment").value;
+
+    localStorage.setItem("studentName", name);
+    localStorage.setItem("studentEmail", email);
+    localStorage.setItem("studentCollege", college);
+    localStorage.setItem("studentDepartment", department);
+document.getElementById("profileName").textContent = name;
+document.getElementById("profileEmail").textContent = email;
+document.getElementById("profileCollege").textContent = college;
+document.getElementById("profileDepartment").textContent = department;
+
+document.getElementById("editProfileForm").style.display = "none";
+    alert("Profile saved successfully!");
+}
+</script>
+</body>
+</html>
