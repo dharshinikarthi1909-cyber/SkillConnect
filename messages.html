@@ -2,48 +2,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Messages | SkillConnect</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillConnect Messages</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.chat-box {
+  max-width: 700px;
+  margin: 25px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 15px;
+}
+.chat-messages {
+  height: 250px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  padding: 12px;
+  margin-bottom: 15px;
+}
+.message {
+  background: #e8e9ff;
+  padding: 10px;
+  border-radius: 10px;
+  margin: 8px 0;
+}
+.chat-input {
+  display: flex;
+  gap: 8px;
+}
+.chat-input input {
+  flex: 1;
+  padding: 12px;
+  min-width: 0;
+}
+.chat-input button {
+  padding: 12px 20px;
+  background: #6255d9;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+}
+</style>
 </head>
 <body>
 
-    <header>
-        <h1>SkillConnect</h1>
-        <p>Learn • Exchange • Grow</p>
-    </header>
+<h1 style="text-align:center;">💬 SkillConnect Messages</h1>
+<div class="chat-box">
+  <h2>Student Chat</h2>
+  <div id="chatMessages" class="chat-messages"></div>
+  <div class="chat-input">
+    <input id="messageInput" type="text"
+      placeholder="Type your message..." maxlength="500">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+  <p id="status"></p>
+</div>
 
-    <section class="messages-section">
-        <h2>💬 Student Messages</h2>
-        <p>Connect and communicate with your learning partners.</p>
+<script>
+const chat = document.getElementById("chatMessages");
+const input = document.getElementById("messageInput");
 
-        <div class="message-container">
+function displayMessages() {
+  chat.innerHTML = "";
+  const messages = JSON.parse(
+    localStorage.getItem("skillconnect_messages") || "[]"
+  );
 
-            <div class="message-card">
-                <h3>👩 Ananya</h3>
-                <p>Hi! I can help you learn Python.</p>
-                <span>Available</span>
-            </div>
+  messages.forEach(message => {
+    const item = document.createElement("div");
+    item.className = "message";
+    item.textContent = message;
+    chat.appendChild(item);
+  });
+  chat.scrollTop = chat.scrollHeight;
+}
 
-            <div class="message-card">
-                <h3>👨 Rahul</h3>
-                <p>Let's work together on web development!</p>
-                <span>Available</span>
-            </div>
+function sendMessage() {
+  const message = input.value.trim();
 
-            <div class="message-card">
-                <h3>👩 Priya</h3>
-                <p>Would you like to learn graphic design?</p>
-                <span>Available</span>
-            </div>
+  if (!message) {
+    document.getElementById("status").textContent =
+      "Please enter a message!";
+    return;
+  }
 
-        </div>
+  const messages = JSON.parse(
+    localStorage.getItem("skillconnect_messages") || "[]"
+  );
 
-        <button onclick="window.location.href='dashboard.html'">
-            Back to Dashboard
-        </button>
-    </section>
+  messages.push(message);
+  localStorage.setItem(
+    "skillconnect_messages",
+    JSON.stringify(messages)
+  );
 
+  input.value = "";
+  document.getElementById("status").textContent =
+    "Message sent successfully!";
+  displayMessages();
+}
+
+displayMessages();
+</script>
 </body>
 </html>

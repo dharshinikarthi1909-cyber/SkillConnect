@@ -2,50 +2,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notifications | SkillConnect</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillConnect Notifications</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<h1 style="text-align:center;">🔔 Notifications</h1>
 
-    <header>
-        <h1>SkillConnect</h1>
-        <p>Learn • Exchange • Grow</p>
-    </header>
+<div style="max-width:700px;margin:30px auto;padding:20px;">
+  <h2>Your Notifications</h2>
+  <div id="notifications"></div>
+  <button onclick="clearNotifications()">Clear All</button>
+  <br><br>
+  <a href="dashboard.html">Back to Dashboard</a>
+</div>
 
-    <section class="notifications-section">
-        <h2>🔔 My Notifications</h2>
-        <p>Stay updated with your learning activities.</p>
+<script>
+function showNotifications() {
+  const list = JSON.parse(
+    localStorage.getItem("skillconnect_notifications") || "[]"
+  );
 
-        <div class="notification-container">
+  const area = document.getElementById("notifications");
+  area.innerHTML = "";
 
-            <div class="notification-card">
-                <h3>🤝 New Learning Request</h3>
-                <p>Ananya wants to learn Python from you.</p>
-            </div>
+  if (list.length === 0) {
+    area.textContent = "No notifications yet.";
+    return;
+  }
 
-            <div class="notification-card">
-                <h3>📅 Session Reminder</h3>
-                <p>Your Web Development session is coming soon.</p>
-            </div>
+  list.forEach(note => {
+    const card = document.createElement("p");
+    card.textContent = "🔔 " + note;
+    area.appendChild(card);
+  });
+}
 
-            <div class="notification-card">
-                <h3>⏳ TimeBank Update</h3>
-                <p>You earned 30 credits for teaching Python!</p>
-            </div>
+function clearNotifications() {
+  localStorage.removeItem("skillconnect_notifications");
+  showNotifications();
+}
 
-            <div class="notification-card">
-                <h3>🏆 Achievement Unlocked</h3>
-                <p>You earned a new learning badge.</p>
-            </div>
-
-        </div>
-
-        <button onclick="window.location.href='dashboard.html'">
-            Back to Dashboard
-        </button>
-    </section>
-
+showNotifications();
+</script>
 </body>
 </html>
