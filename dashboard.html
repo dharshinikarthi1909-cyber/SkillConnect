@@ -239,6 +239,7 @@
 
     searchInput.addEventListener("input", filterSkills);
     skillFilter.addEventListener("change", filterSkills);
+
 function sendRequest(skillName) {
     let requests = JSON.parse(
         localStorage.getItem("skillRequests") || "[]"
@@ -252,6 +253,20 @@ function sendRequest(skillName) {
     localStorage.setItem(
         "skillRequests",
         JSON.stringify(requests)
+    );
+
+    // Create notification
+    let notifications = JSON.parse(
+        localStorage.getItem("skillconnect_notifications") || "[]"
+    );
+
+    notifications.push(
+        "New learning request received for " + skillName
+    );
+
+    localStorage.setItem(
+        "skillconnect_notifications",
+        JSON.stringify(notifications)
     );
 
     alert("Your request for " + skillName + " has been sent!");
